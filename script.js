@@ -26,61 +26,123 @@ function getComputerChoice() {
     return computerChoice;
 }
 
+/*
 function getHumanChoice (){
     let humanChoice = prompt("Digit your choice (rock, paper, scissors): ");
     return humanChoice.toLowerCase();
 }
-
+*/
 
 function playRound (humanChoice, computerChoice) {
     if (humanChoice == "paper") {
         if (computerChoice == "rock") {
-            console.log("You win! " + humanChoice +" beats  " + computerChoice);
+            return "You win! " + humanChoice +" beats  " + computerChoice;
             humanScore++;
         }
         else if (computerChoice == humanChoice)
-            console.log("You tied!")
+            return "You tied!"
         else {
-            console.log("You lose! " + computerChoice + " beats " + humanChoice);
+            return "You lose! " + computerChoice + " beats " + humanChoice;
             computerScore++;  
         } 
     }
     if (humanChoice == "rock") {
         if (computerChoice == "scissors") {
-            console.log("You win! " + humanChoice +" beats  " + computerChoice);
+            return "You win! " + humanChoice +" beats  " + computerChoice;
             humanScore++;
         }
         else if (computerChoice == humanChoice) {
-            console.log("You tied!");
+            return "You tied!";
         }
         else {
-            console.log("You lose! " + computerChoice + " beats " + humanChoice);  
+            return "You lose! " + computerChoice + " beats " + humanChoice;  
             computerScore++;
         } 
     }
     if (humanChoice == "scissors") {
         if (computerChoice == "paper") {
-            console.log("You win! " + humanChoice +" beats  " + computerChoice);
+            return "You win! " + humanChoice +" beats  " + computerChoice;
             humanScore++;
         }
         else if (computerChoice == humanChoice)
-            console.log("You tied!")
+            return "You tied!"
         else { 
-            console.log("You lose! " + computerChoice + " beats " + humanChoice);  
+            return "You lose! " + computerChoice + " beats " + humanChoice;  
             computerScore++; 
         }
     }
     console.log("human selection : " + humanSelection);
     console.log("computer selection: " + computerSelection);
 }
-
-function playGame () {
-    playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
+/*
+function playGame (humanSelection) {
+    playRound(humanSelection, computerSelection = getComputerChoice());
     playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
     playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
     playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
     playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
     console.log("You score: " + humanScore + " | Computer score: " + computerScore);
+    
 }
+*/
 
-playGame();
+const rock = document.getElementById("rock");
+const paper = document.getElementById("paper");
+const scissors = document.getElementById("scissors");
+const buttons = document.getElementById("buttons");
+
+const btns = document.querySelectorAll(".btn");
+
+let message = document.createElement("p");
+
+const resultList = document.querySelector("#results");
+const unoList = document.createElement("ul");
+resultList.appendChild(unoList);
+
+
+btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+       let humanSelection = btn.id, computerSelection = getComputerChoice(), round;
+        const list = document.createElement("li");
+        round = playRound(humanSelection, computerSelection);
+        message.textContent = round;
+        buttons.appendChild(message);
+        list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
+        unoList.appendChild(list); 
+    })    
+});
+/*
+rock.addEventListener("click", () => {
+    let humanSelection = rock.value, computerSelection = getComputerChoice(), round;
+    const list = document.createElement("li");
+    round = playRound(humanSelection, computerSelection);
+    message.textContent = round;
+    buttons.appendChild(message);
+    list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
+    unoList.appendChild(list);
+});
+
+paper.addEventListener("click", () => {
+    let humanSelection = paper.value, computerSelection = getComputerChoice(), round;
+    const list = document.createElement("li");
+    round = playRound(humanSelection, computerSelection);
+    message.textContent = round;
+    buttons.appendChild(message);
+    list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
+    unoList.appendChild(list);
+});
+
+scissors.addEventListener("click", () => {
+    let humanSelection = scissors.value, computerSelection = getComputerChoice(), round;
+    const list = document.createElement("li");
+    round = playRound(humanSelection, computerSelection);
+    message.textContent = round;
+    buttons.appendChild(message);
+    list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
+    unoList.appendChild(list);
+});
+
+*/
+
+
+
