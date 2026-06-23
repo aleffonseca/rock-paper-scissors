@@ -36,39 +36,45 @@ function getHumanChoice (){
 function playRound (humanChoice, computerChoice) {
     if (humanChoice == "paper") {
         if (computerChoice == "rock") {
-            return "You win! " + humanChoice +" beats  " + computerChoice;
             humanScore++;
+            return "You win! " + humanChoice +" beats  " + computerChoice;
+            
         }
         else if (computerChoice == humanChoice)
             return "You tied!"
         else {
-            return "You lose! " + computerChoice + " beats " + humanChoice;
             computerScore++;  
+            return "You lose! " + computerChoice + " beats " + humanChoice;
+            
         } 
     }
     if (humanChoice == "rock") {
         if (computerChoice == "scissors") {
-            return "You win! " + humanChoice +" beats  " + computerChoice;
             humanScore++;
+            return "You win! " + humanChoice +" beats  " + computerChoice;
+            
         }
         else if (computerChoice == humanChoice) {
             return "You tied!";
         }
         else {
-            return "You lose! " + computerChoice + " beats " + humanChoice;  
             computerScore++;
+            return "You lose! " + computerChoice + " beats " + humanChoice;  
+            
         } 
     }
     if (humanChoice == "scissors") {
         if (computerChoice == "paper") {
-            return "You win! " + humanChoice +" beats  " + computerChoice;
             humanScore++;
+            return "You win! " + humanChoice +" beats  " + computerChoice;
+            
         }
         else if (computerChoice == humanChoice)
             return "You tied!"
         else { 
+            computerScore++;
             return "You lose! " + computerChoice + " beats " + humanChoice;  
-            computerScore++; 
+             
         }
     }
     console.log("human selection : " + humanSelection);
@@ -93,17 +99,27 @@ const buttons = document.getElementById("buttons");
 
 const btns = document.querySelectorAll(".btn");
 
+
 let message = document.createElement("p");
 
 const resultList = document.querySelector("#results");
 const unoList = document.createElement("ul");
 resultList.appendChild(unoList);
+let clickbutton = 0;
 
 
 btns.forEach(btn => {
     btn.addEventListener("click", () => {
-        if(humanScore >= 5 && computerScore >=5){
-          btn.setAttribute("disabled", "true");
+        if(humanScore > 4 || computerScore > 4){
+          btn.disabled = true;
+          const textResult = document.createElement("h2");
+          if(humanScore > computerScore){
+            textResult.textContent = `Winner! You won ${humanScore} and the CPU won ${computerScore} in ${clickbutton} rounds`;
+          }
+          else {
+            textResult.textContent = `You Lost! You only won ${humanScore} and the CPU won ${computerScore} in ${clickbutton} rounds`;
+          }
+          buttons.appendChild(textResult);
         } else {
           let humanSelection = btn.id, computerSelection = getComputerChoice(), round;
           const list = document.createElement("li");
@@ -111,8 +127,10 @@ btns.forEach(btn => {
           message.textContent = round;
           buttons.appendChild(message);
           list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
-          unoList.appendChild(list); 
+          unoList.appendChild(list);
+          console.log(humanScore, computerScore); 
         }
+        clickbutton++;
     })    
 });
 
