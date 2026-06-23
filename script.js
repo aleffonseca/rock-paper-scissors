@@ -26,12 +26,6 @@ function getComputerChoice() {
     return computerChoice;
 }
 
-/*
-function getHumanChoice (){
-    let humanChoice = prompt("Digit your choice (rock, paper, scissors): ");
-    return humanChoice.toLowerCase();
-}
-*/
 
 function playRound (humanChoice, computerChoice) {
     if (humanChoice == "paper") {
@@ -80,17 +74,7 @@ function playRound (humanChoice, computerChoice) {
     console.log("human selection : " + humanSelection);
     console.log("computer selection: " + computerSelection);
 }
-/*
-function playGame (humanSelection) {
-    playRound(humanSelection, computerSelection = getComputerChoice());
-    playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
-    playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
-    playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
-    playRound(humanSelection = getHumanChoice(), computerSelection = getComputerChoice());
-    console.log("You score: " + humanScore + " | Computer score: " + computerScore);
-    
-}
-*/
+
 
 const rock = document.getElementById("rock");
 const paper = document.getElementById("paper");
@@ -110,8 +94,19 @@ let clickbutton = 0;
 
 btns.forEach(btn => {
     btn.addEventListener("click", () => {
-        if(humanScore > 4 || computerScore > 4){
-          btn.disabled = true;
+        let humanSelection = btn.id, computerSelection = getComputerChoice(), round;
+        const list = document.createElement("li");
+        round = playRound(humanSelection, computerSelection);
+        message.textContent = round;
+        buttons.appendChild(message);
+        list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
+        unoList.appendChild(list);
+        console.log(humanScore, computerScore);
+        clickbutton++;
+        if(humanScore == 5 || computerScore == 5){
+            document.querySelectorAll(".btn").forEach (e => {e.disabled = true;})
+
+          //btn.disabled = true;
           const textResult = document.createElement("h2");
           if(humanScore > computerScore){
             textResult.textContent = `Winner! You won ${humanScore} and the CPU won ${computerScore} in ${clickbutton} rounds`;
@@ -120,53 +115,6 @@ btns.forEach(btn => {
             textResult.textContent = `You Lost! You only won ${humanScore} and the CPU won ${computerScore} in ${clickbutton} rounds`;
           }
           buttons.appendChild(textResult);
-        } else {
-          let humanSelection = btn.id, computerSelection = getComputerChoice(), round;
-          const list = document.createElement("li");
-          round = playRound(humanSelection, computerSelection);
-          message.textContent = round;
-          buttons.appendChild(message);
-          list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
-          unoList.appendChild(list);
-          console.log(humanScore, computerScore); 
-        }
-        clickbutton++;
-    })    
+        } 
+    })
 });
-
-
-/*
-rock.addEventListener("click", () => {
-    let humanSelection = rock.value, computerSelection = getComputerChoice(), round;
-    const list = document.createElement("li");
-    round = playRound(humanSelection, computerSelection);
-    message.textContent = round;
-    buttons.appendChild(message);
-    list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
-    unoList.appendChild(list);
-});
-
-paper.addEventListener("click", () => {
-    let humanSelection = paper.value, computerSelection = getComputerChoice(), round;
-    const list = document.createElement("li");
-    round = playRound(humanSelection, computerSelection);
-    message.textContent = round;
-    buttons.appendChild(message);
-    list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
-    unoList.appendChild(list);
-});
-
-scissors.addEventListener("click", () => {
-    let humanSelection = scissors.value, computerSelection = getComputerChoice(), round;
-    const list = document.createElement("li");
-    round = playRound(humanSelection, computerSelection);
-    message.textContent = round;
-    buttons.appendChild(message);
-    list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
-    unoList.appendChild(list);
-});
-
-*/
-
-
-
