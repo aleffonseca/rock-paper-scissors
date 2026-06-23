@@ -102,15 +102,21 @@ resultList.appendChild(unoList);
 
 btns.forEach(btn => {
     btn.addEventListener("click", () => {
-       let humanSelection = btn.id, computerSelection = getComputerChoice(), round;
-        const list = document.createElement("li");
-        round = playRound(humanSelection, computerSelection);
-        message.textContent = round;
-        buttons.appendChild(message);
-        list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
-        unoList.appendChild(list); 
+        if(humanScore >= 5 && computerScore >=5){
+          btn.setAttribute("disabled", "true");
+        } else {
+          let humanSelection = btn.id, computerSelection = getComputerChoice(), round;
+          const list = document.createElement("li");
+          round = playRound(humanSelection, computerSelection);
+          message.textContent = round;
+          buttons.appendChild(message);
+          list.textContent = `User choice: ${humanSelection} | Computer choice: ${computerSelection}`;
+          unoList.appendChild(list); 
+        }
     })    
 });
+
+
 /*
 rock.addEventListener("click", () => {
     let humanSelection = rock.value, computerSelection = getComputerChoice(), round;
